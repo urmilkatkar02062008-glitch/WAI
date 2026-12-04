@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adivasi Rights Assistant — WAI Prototype</title>
+<style>
+:root{--ink:#20312b;--muted:#64746c;--green:#1e6a4b;--green2:#e7f1eb;--gold:#d9a441;--bg:#f5f7f4;--card:#fff;--line:#dce5dd;--red:#a94442}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial}
+header{background:#173f30;color:#fff;padding:25px max(20px,calc((100% - 1120px)/2));}
+header .eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:11px;color:#c9dfd1}
+h1{margin:4px 0 5px;font-size:clamp(24px,4vw,34px)}header p{margin:0;color:#e0eee5;max-width:760px}
+main{max-width:1120px;margin:22px auto;padding:0 18px}
+.notice{border-left:4px solid var(--gold);background:#fff8e9;padding:12px 15px;border-radius:8px;margin-bottom:18px;color:#554522}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.tab{border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 15px;border-radius:9px;cursor:pointer;font-weight:650}
+.tab.active{background:var(--green);color:#fff;border-color:var(--green)}
+.panel{display:none}.panel.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:18px;box-shadow:0 2px 8px #173f3008}
+.card h2,.card h3{margin:0 0 8px}.muted{color:var(--muted);font-size:13px}
+label{display:block;font-weight:650;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:10px 11px;border:1px solid #cbd8ce;border-radius:8px;font:inherit;background:white;color:var(--ink)}
+textarea{min-height:95px;resize:vertical}
+button.primary{background:var(--green);color:white;border:0;border-radius:8px;padding:10px 15px;font-weight:700;cursor:pointer;margin-top:12px}
+button.secondary{background:#edf3ee;color:var(--green);border:1px solid #cbded0;border-radius:8px;padding:9px 12px;cursor:pointer}
+.result{background:#f1f6f2;border:1px solid #d6e5d9;padding:13px;border-radius:9px;margin-top:12px;white-space:pre-wrap}
+.check{display:flex;gap:9px;align-items:flex-start;margin:10px 0;font-weight:500}.check input{width:auto;margin-top:5px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.kpi{background:#f3f7f3;padding:13px;border-radius:9px}.kpi strong{font-size:23px;display:block}.kpi span{font-size:12px;color:var(--muted)}
+.bar{height:13px;background:#e6ece7;border-radius:20px;overflow:hidden;display:flex;margin:10px 0}.bar span:nth-child(1){background:#2c8058}.bar span:nth-child(2){background:#bd5550}.bar span:nth-child(3){background:#d9a441}
+table{width:100%;border-collapse:collapse;margin-top:10px}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted)}
+small{color:var(--muted)}footer{max-width:1120px;margin:25px auto;padding:0 18px 30px;color:var(--muted);font-size:12px}
+.pill{display:inline-block;padding:3px 8px;border-radius:99px;background:#eaf2ec;color:#276344;font-size:11px;font-weight:700}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="eyebrow">Working with AI · Tribes in India · WAI prototype</div>
+<h1>Adivasi Rights Assistant</h1>
+<p>A prototype to explain Forest Rights Act processes, organize claimant-prepared documents, and explore publicly reported implementation data.</p></header>
+<main>
+<div class="notice"><strong>Important:</strong> This is an educational support prototype, not a government portal or legal service. It does not determine eligibility, verify evidence, submit claims, track live applications, or replace the Gram Sabha, Forest Rights Committee, Sub-Divisional Level Committee or District Level Committee.</div>
+<div class="tabs">
+<button class="tab active" data-tab="assistant">1 · Rights information</button>
+<button class="tab" data-tab="documents">2 · Document checklist</button>
+<button class="tab" data-tab="dashboard">3 · Data dashboard</button>
+</div>
+<section id="assistant" class="panel active">
+<div class="grid">
+<div class="card">
+<h2>Ask the rights assistant</h2><p class="muted">Choose a language and a topic. Responses are a fixed, reviewed knowledge demo—not a live generative AI model.</p>
+<label for="lang">Language</label><select id="lang"><option value="en">English</option><option value="hi">हिन्दी</option><option value="hi">हिंदी (सरल)</option></select>
+<label for="topic">What would you like to understand?</label>
+<select id="topic"><option value="overview">What is the Forest Rights Act?</option><option value="individual">Individual Forest Rights (IFR)</option><option value="community">Community Forest Rights (CFR)</option><option value="gram">Role of the Gram Sabha</option><option value="process">Broad claim process</option><option value="appeal">If a claim is rejected</option></select>
+<button class="primary" id="ask">Show explanation</button>
+<div class="result" id="answer" aria-live="polite">Select a topic and choose “Show explanation”.</div>
+</div>
+<div class="card">
+<h3>How to use this safely</h3>
+<ul><li>Use the explanation to prepare questions for the Gram Sabha or a trained local facilitator.</li><li>Check the current state rules, official forms and local administrative instructions.</li><li>Do not upload Aadhaar numbers, bank details, phone numbers or other sensitive personal data to an unapproved tool.</li><li>Ask the relevant authority for a written acknowledgement and official status.</li></ul>
+<p class="muted">The language selector currently demonstrates English and Hindi. Other languages require translation and review by fluent speakers from the community.</p>
+</div></div></section>
+<section id="documents" class="panel">
+<div class="grid">
+<div class="card"><h2>Claim-preparation checklist</h2><p class="muted">Tick items that the claimant or facilitator has gathered. The checklist is generic and does not decide whether evidence is legally sufficient.</p>
+<label for="claimtype">Claim type</label><select id="claimtype"><option value="ifr">Individual Forest Rights (IFR)</option><option value="cfr">Community Forest Rights (CFR)</option><option value="cfrm">Community Forest Resource (CFR) management rights</option></select>
+<div id="checklist"></div>
+<button class="secondary" id="reset">Reset checklist</button>
+<div class="result" id="progress">0 of 0 items checked.</div></div>
+<div class="card"><h3>Important process reminders</h3><ul><li>Under the FRA framework, the Gram Sabha initiates the process and receives, consolidates and verifies claims through the prescribed process.</li><li>Evidence may take different forms; no single document should be assumed to be universally mandatory.</li><li>Claimants should receive information about decisions and reasons for rejection, and use the appeal mechanism provided under the Act and Rules.</li><li>Never treat this checklist as a substitute for the applicable Rules, official forms or advice from a qualified local support organization.</li></ul><p class="muted">No personal data is collected or stored by this demo.</p></div>
+</div></section>
+<section id="dashboard" class="panel">
+<div class="card">
+<h2>Jharkhand FRA claims — reported snapshot</h2><p class="muted">Illustrative dashboard populated with figures previously identified from a Ministry of Tribal Affairs parliamentary response, reported as of 30 June 2026. Verify the original table before formal submission.</p>
+<div class="kpis"><div class="kpi"><strong id="total">110,756</strong><span>Claims received</span></div><div class="kpi"><strong id="titles">61,970</strong><span>Titles distributed</span></div><div class="kpi"><strong id="rejected">28,107</strong><span>Claims rejected</span></div><div class="kpi"><strong id="pending">20,679</strong><span>Claims pending</span></div></div>
+<div class="bar" aria-label="Share of received claims: titles, rejected and pending"><span style="width:55.95%"></span><span style="width:25.38%"></span><span style="width:18.67%"></span></div>
+<table><thead><tr><th>Status</th><th>Count</th><th>Share of claims received</th></tr></thead><tbody><tr><td>Titles distributed</td><td>61,970</td><td>55.95%</td></tr><tr><td>Rejected</td><td>28,107</td><td>25.38%</td></tr><tr><td>Pending</td><td>20,679</td><td>18.67%</td></tr></tbody></table>
+<p class="muted">The three reported categories sum to total claims received. “Titles distributed” is used as reported and should not be interpreted as an independently audited count of all eligible claimants. The dashboard does not show district-level or live status.</p>
+</div>
+<div class="grid" style="margin-top:16px">
+<div class="card"><h3>What the numbers suggest</h3><p>At the reporting date, around 44% of claims received were either rejected or pending. This is a descriptive indicator, not proof that documentation barriers caused those outcomes.</p></div>
+<div class="card"><h3>Research questions for the next stage</h3><ul><li>What are the recorded reasons for rejection?</li><li>How long do claims remain pending at each stage?</li><li>Are individual and community claims experiencing different barriers?</li><li>Which districts have reliable, comparable public data?</li></ul></div>
+</div>
+</section>
+</main>
+<footer>Prototype v0.1 · Built for an academic WAI project · Data and legal content require source verification and local expert review before public use.</footer>
+<script>
+const content={
+en:{
+overview:"The Forest Rights Act, 2006 (FRA) recognizes certain forest rights of Scheduled Tribes and other traditional forest dwellers who meet the Act’s conditions. It addresses individual and community rights and provides a process involving the Gram Sabha and designated committees. The Act should be read with its Rules and applicable state procedures. This short explanation is not a legal eligibility decision.",
+individual:"Individual Forest Rights (IFR) may recognize eligible forest-dwelling Scheduled Tribe or other traditional forest dweller households’ rights to land under their occupation for habitation or self-cultivation, subject to the Act’s eligibility and limits. A claimant should seek help from the Gram Sabha/Forest Rights Committee to understand the evidence and procedure applicable to their circumstances.",
+community:"Community Forest Rights can include rights such as access to and use of community forest resources for customary purposes, subject to the Act. Community Forest Resource rights concern the right to protect, regenerate, conserve or manage the community forest resource traditionally protected and conserved. The exact category and evidence must be considered under the Act and Rules.",
+gram:"The Gram Sabha is central to the FRA process. It initiates the process, receives and considers claims, and has responsibilities for verification and resolution through the Forest Rights Committee and prescribed procedure. It is not appropriate for an AI system or outside platform to replace the Gram Sabha’s statutory role.",
+process:"Broadly, the process begins at the Gram Sabha level. Claims and supporting evidence are received and considered through the prescribed verification process, then forwarded through the Sub-Divisional Level Committee and District Level Committee. Exact forms, timelines and procedures should be checked against the current FRA Rules and Jharkhand instructions.",
+appeal:"If a claim is rejected or modified, the claimant should obtain the decision and reasons, understand which authority made it, and seek guidance on the appeal/review procedure and applicable time limits under the FRA Rules. Do not assume an AI-generated answer is a legal notice or that the same deadline applies to every situation."
+},
+hi:{
+overview:"वन अधिकार अधिनियम, 2006 (FRA) पात्र अनुसूचित जनजातियों और अन्य परंपरागत वनवासियों के कुछ वन अधिकारों को मान्यता देता है। इसमें व्यक्तिगत और सामुदायिक अधिकार तथा ग्राम सभा और निर्धारित समितियों की भूमिका शामिल है। अधिनियम को उसके नियमों और राज्य की लागू प्रक्रियाओं के साथ पढ़ना चाहिए। यह जानकारी कानूनी पात्रता का निर्णय नहीं है।",
+individual:"व्यक्तिगत वन अधिकार (IFR) के अंतर्गत पात्र वनवासी अनुसूचित जनजाति या अन्य परंपरागत वनवासी परिवारों के निवास या स्व-कृषि के लिए उनके कब्जे वाली भूमि से जुड़े अधिकारों को मान्यता मिल सकती है। पात्रता और सीमा अधिनियम के अनुसार तय होती है। अपने मामले के दस्तावेज़ और प्रक्रिया समझने के लिए ग्राम सभा या वन अधिकार समिति से सहायता लें।",
+community:"सामुदायिक वन अधिकारों में अधिनियम के अनुसार पारंपरिक उपयोग के लिए सामुदायिक वन संसाधनों तक पहुंच और उपयोग जैसे अधिकार शामिल हो सकते हैं। सामुदायिक वन संसाधन अधिकार में समुदाय द्वारा परंपरागत रूप से संरक्षित वन संसाधन की रक्षा, पुनर्जीवन, संरक्षण या प्रबंधन का अधिकार शामिल हो सकता है। सही श्रेणी और साक्ष्य नियमों के अनुसार देखे जाने चाहिए।",
+gram:"FRA प्रक्रिया में ग्राम सभा की केंद्रीय भूमिका है। यह प्रक्रिया शुरू करती है, दावों को प्राप्त और विचार करती है तथा निर्धारित प्रक्रिया के अनुसार सत्यापन और निर्णय संबंधी जिम्मेदारियां निभाती है। कोई AI प्रणाली ग्राम सभा की वैधानिक भूमिका का स्थान नहीं ले सकती।",
+process:"सामान्य रूप से प्रक्रिया ग्राम सभा से शुरू होती है। दावे और सहायक साक्ष्य निर्धारित सत्यापन प्रक्रिया से गुजरते हैं और फिर उप-मंडल स्तरीय समिति तथा जिला स्तरीय समिति के माध्यम से आगे बढ़ते हैं। सटीक प्रपत्र, समय-सीमा और प्रक्रिया के लिए वर्तमान FRA नियम तथा झारखंड के निर्देश देखें।",
+appeal:"यदि दावा अस्वीकार या संशोधित किया जाता है, तो निर्णय और उसके कारण प्राप्त करें। यह समझें कि निर्णय किस प्राधिकारी ने लिया है और FRA नियमों के तहत अपील या पुनर्विचार की प्रक्रिया तथा समय-सीमा के बारे में सहायता लें। AI का उत्तर कानूनी नोटिस नहीं है।"
+}};
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab,.panel").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById(b.dataset.tab).classList.add("active")}));
+document.getElementById("ask").addEventListener("click",()=>{let l=document.getElementById("lang").value,t=document.getElementById("topic").value;document.getElementById("answer").textContent=content[l][t]});
+const lists={
+ifr:["Claimant’s name and village details (keep sensitive identifiers out of this demo)","Description of the claimed land and its location","Available evidence of occupation and dependence, as relevant under the Rules","Available maps, sketches or other location information","Any prior application, acknowledgement or decision (if applicable)","Questions to clarify with the Gram Sabha / Forest Rights Committee"],
+cfr:["Gram Sabha/community resolution or meeting record, where applicable","Description and customary use of the community forest area","Available community maps, boundary sketches or resource information","Available evidence of customary access, use, protection or conservation","Any prior community claim, acknowledgement or decision","Questions to clarify with the Gram Sabha / Forest Rights Committee"],
+cfrm:["Description/map of the community forest resource area","Available evidence of traditional protection and conservation","Community discussion or resolution records, where applicable","Proposed community conservation and management practices","Available prior claim, title or decision records","Questions to clarify with the Gram Sabha / Forest Rights Committee"]
+};
+function render(){let k=document.getElementById("claimtype").value,el=document.getElementById("checklist");el.innerHTML="";lists[k].forEach((v,i)=>{let lab=document.createElement("label");lab.className="check";let cb=document.createElement("input");cb.type="checkbox";cb.addEventListener("change",progress);let sp=document.createElement("span");sp.textContent=v;lab.append(cb,sp);el.append(lab)});progress()}
+function progress(){let a=[...document.querySelectorAll("#checklist input")],n=a.filter(x=>x.checked).length;document.getElementById("progress").textContent=`${n} of ${a.length} items checked. This is a preparation aid only; it does not establish legal sufficiency or eligibility.`}
+document.getElementById("claimtype").addEventListener("change",render);document.getElementById("reset").addEventListener("click",()=>{document.querySelectorAll("#checklist input").forEach(x=>x.checked=false);progress()});render();
+</script>
+</body></html>
